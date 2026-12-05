@@ -3,7 +3,7 @@
     <string name="settings">Settings</string>
     <string name="start">Start</string>
     <string name="stop">Stop</string>
-    <string name="status_getting_ready">Getting ready…</string>
+    <string name="status_get_ready">Get ready</string>
     <string name="status_running">Plank</string>
     <string name="status_ready">Ready</string>
     <string name="status_done">Done</string>

@@ -14,7 +14,7 @@ The plank doesn't get any shorter. It just gets a little easier to put up with.
 
 ## What it does
 
-- The countdown starts the moment you open the app. The voice says "2 minutes. Go."
+- When you open the app, the screen counts 5, 4, 3, 2, 1 while you get into position. Then the countdown starts and the voice says "2 minutes. Go."
 - Every 30 seconds the voice says how much time is left: "1 and a half minutes left", "1 minute left", "30 seconds left".
 - At the end the voice says "Done" and the app closes itself.
 - The screen stays on for the whole plank. If the screen goes off anyway, the countdown keeps going.

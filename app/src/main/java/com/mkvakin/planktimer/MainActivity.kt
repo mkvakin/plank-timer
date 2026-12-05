@@ -20,9 +20,10 @@ import android.widget.Toast
 import java.util.Locale
 
 /**
- * The whole app. The plank starts as soon as the app opens. A voice announces
- * the time left every 30 seconds and says "Done" at the end. The app then
- * closes itself. The screen stays on for the whole plank.
+ * The whole app. When the app opens, the screen counts 5, 4, 3, 2, 1 while the
+ * person gets into position, and then the plank countdown starts. A voice
+ * announces the time left every 30 seconds and says "Done" at the end. The app
+ * then closes itself. The screen stays on for the whole plank.
  */
 class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
@@ -38,10 +39,24 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
     // Opening the settings cancels the automatic start that waits for the voice.
     private var autoStart = true
     private var running = false
+    // SystemClock.elapsedRealtime() at which the lead-in ends and the plank starts.
+    private var leadInEndAt = 0L
     // SystemClock.elapsedRealtime() at which the plank ends.
     private var endAt = 0L
     // Seconds left at which the next announcement is due; 0 means none is left.
     private var nextMark = 0
+
+    private val leadInTick = object : Runnable {
+        override fun run() {
+            val leftMs = leadInEndAt - SystemClock.elapsedRealtime()
+            if (leftMs <= 0) {
+                startCountdown()
+                return
+            }
+            timeView.text = ((leftMs + 999) / 1000).toString()
+            handler.postDelayed(this, TICK_MS)
+        }
+    }
 
     private val tick = object : Runnable {
         override fun run() {
@@ -71,8 +86,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         findViewById<Button>(R.id.settings).setOnClickListener { openSettings() }
         actionButton.setOnClickListener { if (running) finishAndRemoveTask() else startPlank() }
 
-        statusView.setText(R.string.status_getting_ready)
-        showTime(durationSeconds())
+        statusView.setText(R.string.status_get_ready)
+        timeView.text = LEAD_IN_SECONDS.toString()
         tts = TextToSpeech(this, this)
     }
 
@@ -104,20 +119,28 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         super.onDestroy()
     }
 
+    // Gives the person a few seconds to get into position before the plank time starts.
     private fun startPlank() {
-        val total = durationSeconds()
         running = true
+        leadInEndAt = SystemClock.elapsedRealtime() + LEAD_IN_SECONDS * 1000L
+        statusView.setText(R.string.status_get_ready)
+        actionButton.setText(R.string.stop)
+        acquireWakeLock(LEAD_IN_SECONDS + durationSeconds())
+        handler.post(leadInTick)
+    }
+
+    private fun startCountdown() {
+        val total = durationSeconds()
         endAt = SystemClock.elapsedRealtime() + total * 1000L
         nextMark = (total - 1) / STEP_SECONDS * STEP_SECONDS
         statusView.setText(R.string.status_running)
-        actionButton.setText(R.string.stop)
-        acquireWakeLock(total)
         speak(describe(total) + ". Go.", UTTERANCE_MARK)
         handler.post(tick)
     }
 
     private fun stopPlank() {
         running = false
+        handler.removeCallbacks(leadInTick)
         handler.removeCallbacks(tick)
         if (ttsReady) tts.stop()
         releaseWakeLock()
@@ -206,6 +229,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         private const val PREFS_NAME = "plank"
         private const val KEY_DURATION = "duration_seconds"
         private const val DEFAULT_SECONDS = 120
+        private const val LEAD_IN_SECONDS = 5
         private const val STEP_SECONDS = 30
         // The settings offer 30 seconds to 10 minutes in 30-second steps.
         private const val MAX_STEPS = 20
