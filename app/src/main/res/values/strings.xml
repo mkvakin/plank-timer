@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">Plank Timer</string>
+    <string name="settings">Settings</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="status_getting_ready">Getting ready…</string>
+    <string name="status_running">Plank</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_done">Done</string>
+    <string name="duration_title">Plank duration</string>
+    <string name="tts_unavailable">Voice is not available on this phone. The timer runs silently.</string>
+</resources>
