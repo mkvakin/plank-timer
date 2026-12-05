@@ -24,7 +24,11 @@ The plank doesn't get any shorter. It just gets a little easier to put up with.
 
 The app needs Android 8.1 or newer.
 
-1. On your phone, open https://github.com/mkvakin/plank-timer/releases/latest/download/PlankTimer.apk
+Scan this code with your Android phone's camera. It always downloads the latest version.
+
+<img src="docs/download-qr.png" alt="QR code that downloads the latest PlankTimer.apk" width="225">
+
+1. Scan the code, or open https://github.com/mkvakin/plank-timer/releases/latest/download/PlankTimer.apk on your phone.
 2. Open the downloaded file. Android asks once to allow installs from your browser. Allow it.
 3. If Play Protect warns about an unknown developer, tap "Install anyway". The warning appears because the app is not on the Play Store.
 
