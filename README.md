@@ -6,11 +6,11 @@ Download: https://github.com/mkvakin/plank-timer/releases/latest
 
 ## Why this exists
 
-I got tired of it. There I am, splayed out on the floor like a dropped ironing board, trembling all over, and on top of everything I have to keep sneaking peeks at a stopwatch. The plank is a miserable experience to begin with. It did not need a side job in timekeeping.
+Holding a plank is hard enough. Craning my neck to check a stopwatch every few seconds made it worse.
 
-So I wrote this app, strictly for myself. I open it and get down on the floor. A calm voice tells me how much is left every 30 seconds. At the end it says "Done," and then the app closes itself. I don't have to crawl over to the phone and hunt for a Stop button with my last working finger.
+So I wrote this app for myself. I open it and get into position. A voice tells me how much time is left every 30 seconds. At the end it says "Done," and the app closes itself. I never have to touch the phone.
 
-The app does not make the plank any shorter. It takes the already idiotic state of planking and makes it noticeably less idiotic. That is the entire product.
+The plank doesn't get any shorter. It just gets a little easier to put up with.
 
 ## What it does
 
@@ -26,7 +26,7 @@ The app needs Android 8.1 or newer.
 
 1. On your phone, open https://github.com/mkvakin/plank-timer/releases/latest/download/PlankTimer.apk
 2. Open the downloaded file. Android asks once to allow installs from your browser. Allow it.
-3. If Play Protect warns about an unknown developer, tap "Install anyway". The unknown developer is me. I mean well.
+3. If Play Protect warns about an unknown developer, tap "Install anyway". The warning appears because the app is not on the Play Store.
 
 ## Build it yourself
 
